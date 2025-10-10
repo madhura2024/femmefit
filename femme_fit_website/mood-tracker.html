@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mood Tracker - Femme Fit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Femme Fit</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="mood-tracker.html">Mood Tracker</a></li>
+    </ul>
+  </nav>
+
+  <section class="mood-section">
+    <h2>How Are You Feeling Today?</h2>
+    <form id="moodForm">
+      <label for="mood">Select Mood:</label>
+      <select id="mood">
+        <option value="Happy">Happy</option>
+        <option value="Sad">Sad</option>
+        <option value="Irritated">Irritated</option>
+        <option value="Energetic">Energetic</option>
+      </select>
+      <button type="submit" class="btn">Track Mood</button>
+    </form>
+    <div id="moodLog"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Femme Fit. Empowering women through health and wellness.</p>
+  </footer>
+
+  <script src="mood.js"></script>
+</body>
+</html>

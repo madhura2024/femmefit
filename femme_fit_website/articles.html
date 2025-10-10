@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Femme Fit - Articles</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .article-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .article-controls input,
+    .article-controls select {
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    .detail-container {
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+    .detail-container img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+    }
+    .detail-container h2 {
+      color: #d6336c;
+      margin-bottom: 1rem;
+    }
+    .detail-container p {
+      line-height: 1.7;
+      color: #444;
+      font-size: 1.1rem;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.7rem 1.2rem;
+      background-color: #d6336c;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .back-btn:hover {
+      background-color: #b92d5c;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar bg-pink">
+    <div class="logo">Femme Fit</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="period-tracker.html">Period Tracker</a></li>
+      <li><a href="query.html">Health Query</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <!-- Section: Articles List -->
+  <section class="article-section" id="articleListSection">
+    <h2 class="section-title text-pink">Explore Women's Health Articles</h2>
+    <div class="article-controls">
+      <input type="text" id="searchInput" placeholder="Search articles...">
+      <select id="categorySelect">
+        <option value="all">All Categories</option>
+        <option value="Fitness">Fitness</option>
+        <option value="Nutrition">Nutrition</option>
+        <option value="Mental Health">Mental Health</option>
+        <option value="Cycle Care">Cycle Care</option>
+        <option value="Lifestyle">Lifestyle</option>
+      </select>
+      <button id="searchBtn" class="btn btn-pink">Search</button>
+      <button id="resetBtn" class="btn btn-pink">Reset</button>
+    </div>
+    <div id="articlesContainer" class="articles-container"></div>
+    <p id="noResultsMsg" style="display:none; text-align:center; color:#d6336c; margin-top:2rem;">No articles found.</p>
+  </section>
+
+  <!-- Section: Article Detail -->
+  <section id="articleDetailSection" class="detail-container">
+    <!-- Dynamic detail will be inserted here -->
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Femme Fit. Empowering women through health and wellness.</p>
+  </footer>
+
+  <!-- Embedded Script -->
+  <script>
+    const articles = [
+      {
+        title: "Benefits of Yoga During Menstruation",
+        image: "https://source.unsplash.com/400x300/?yoga,women",
+        short: "Learn how gentle yoga can ease cramps and boost mood during your cycle.",
+        content: "Yoga can help relieve menstrual cramps and reduce stress levels...",
+        category: "Fitness"
+      },
+      {
+        title: "Foods to Eat During Your Period",
+        image: "https://source.unsplash.com/400x300/?healthy,food",
+        short: "Discover period-friendly foods that reduce bloating and increase energy.",
+        content: "Eating iron-rich foods like spinach and lentils helps replenish...",
+        category: "Nutrition"
+      },
+      {
+        title: "Mental Wellness and Hormonal Changes",
+        image: "https://source.unsplash.com/400x300/?mental,health",
+        short: "Understand how hormonal fluctuations impact mood.",
+        content: "Mood swings are common due to hormonal shifts...",
+        category: "Mental Health"
+      },
+      {
+        title: "Cycle Syncing for Optimal Health",
+        image: "https://source.unsplash.com/400x300/?cycle,women",
+        short: "Adjust diet and exercise to your cycle phases.",
+        content: "Each phase of your cycle affects energy and metabolism...",
+        category: "Cycle Care"
+      },
+      {
+        title: "Self-Care Rituals for PMS Relief",
+        image: "https://source.unsplash.com/400x300/?relaxation,women",
+        short: "Pamper yourself with routines that reduce PMS symptoms.",
+        content: "Warm baths, herbal teas, and relaxing scents like lavender...",
+        category: "Lifestyle"
+      }
+    ];
+
+    function renderArticles() {
+      const container = document.getElementById("articlesContainer");
+      const noResultsMsg = document.getElementById("noResultsMsg");
+      const searchInput = document.getElementById("searchInput").value.toLowerCase();
+      const category = document.getElementById("categorySelect").value;
+
+      container.innerHTML = "";
+      const filtered = articles.filter(article =>
+        (category === "all" || article.category === category) &&
+        (
+          article.title.toLowerCase().includes(searchInput) ||
+          article.short.toLowerCase().includes(searchInput) ||
+          article.content.toLowerCase().includes(searchInput)
+        )
+      );
+
+      if (filtered.length === 0) {
+        noResultsMsg.style.display = "block";
+      } else {
+        noResultsMsg.style.display = "none";
+      }
+
+      filtered.forEach(article => {
+        const card = document.createElement("div");
+        card.className = "article-card";
+        card.innerHTML = `
+          <img src="${article.image}" alt="${article.title}">
+          <h3>${article.title}</h3>
+          <p>${article.short}</p>
+          <button class="btn btn-pink">Read More</button>
+        `;
+        card.querySelector("button").addEventListener("click", () => showDetail(article));
+        container.appendChild(card);
+      });
+    }
+
+    function showDetail(article) {
+      document.getElementById("articleListSection").style.display = "none";
+      const detailSection = document.getElementById("articleDetailSection");
+      detailSection.innerHTML = `
+        <img src="${article.image}" alt="${article.title}">
+        <h2>${article.title}</h2>
+        <p>${article.content}</p>
+        <button class="back-btn" onclick="goBack()">← Back to Articles</button>
+      `;
+      detailSection.style.display = "block";
+    }
+
+    function goBack() {
+      document.getElementById("articleDetailSection").style.display = "none";
+      document.getElementById("articleListSection").style.display = "block";
+    }
+
+    // Initial load and listeners
+    window.addEventListener("load", () => {
+      renderArticles();
+      document.getElementById("searchBtn").addEventListener("click", renderArticles);
+      document.getElementById("categorySelect").addEventListener("change", renderArticles);
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("categorySelect").value = "all";
+        renderArticles();
+      });
+    });
+  </script>
+</body>
+</html>

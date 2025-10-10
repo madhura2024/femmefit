@@ -1,0 +1,47 @@
+<!-- period-tracker.html content here -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Period Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Femme Fit</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="period-tracker.html">Period Tracker</a></li>
+      <li><a href="query.html">Health Query</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <section class="tracker-form">
+    <h2>Track Your Period</h2>
+    <form id="periodForm">
+      <label>First Day of Last Period: <input type="date" id="lastPeriod" required></label>
+      <label>Cycle Length (days): <input type="number" id="cycleLength" min="20" max="45" required></label>
+      <label>Period Length (days): <input type="number" id="periodLength" min="1" max="10" required></label>
+  
+      <label>Symptoms:</label>
+      <div class="symptom-options">
+        <label><input type="checkbox" name="symptom" value="Cramps" /> Cramps</label>
+        <label><input type="checkbox" name="symptom" value="Mood Swings" /> Mood Swings</label>
+        <label><input type="checkbox" name="symptom" value="Fatigue" /> Fatigue</label>
+        <label><input type="checkbox" name="symptom" value="Headache" /> Headache</label>
+        <label><input type="checkbox" name="symptom" value="Bloating" /> Bloating</label>
+      </div>  
+      <button type="submit" class="btn">Track</button>
+    </form>
+    <div id="trackerResult"></div>
+  </section>
+  <footer>
+    <p>&copy; 2025 Femme Fit. Empowering women through health and wellness.</p>
+  </footer>
+
+  <script src="tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Femme Fit - Women's Health Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="articles.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header bg-pink">
+    <img src="Images/logo.png" alt="Femme Fit Logo" class="logo" />
+    <h1 id="logo-name">Femme Fit</h1>
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#consult">Doctor Consultation</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-text">
+      <h2 class="text-pink">Welcome to Femme Fit</h2>
+      <p>Your personal companion for women's health and wellness tracking.</p>
+      <a href="#features" class="btn btn-pink">Explore Features</a>
+    </div>
+    <img src="Images/hero-girl-wellness.png" alt="Healthy Woman" class="hero-img" />
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <h2 class="section-title text-pink">What You Can Track</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <img src="Images/sleep-icon.jpg" class="feature-img" alt="Sleep" />
+        <h3>Sleep</h3>
+        <p>Log and analyze your sleep schedule to improve rest quality.</p>
+      </div>
+      <div class="feature-card">
+        <img src="Images/food.webp" class="feature-img" alt="Nutrition" />
+        <h3>Nutrition</h3>
+        <p>Track your meals and get AI tips for better diet choices.</p>
+      </div>
+      <div class="feature-card">
+        <img src="Images/water-icon.png" class="feature-img" alt="Hydration" />
+        <h3>Hydration</h3>
+        <p>Stay on top of your daily water intake with reminders and graphs.</p>
+      </div>
+      <div class="feature-card">
+        <img src="Images/period.jpg" class="feature-img" alt="Cycle" />
+        <h3>Cycle Tracking</h3>
+        <p>Monitor your menstrual cycle and receive wellness tips.</p>
+      </div>
+      <div class="feature-card">
+        <img src="Images/pregnancy.webp" class="feature-img" alt="Pregnancy" />
+        <h3>Pregnancy Tips</h3>
+        <p>Get AI-based suggestions during pregnancy stages.</p>
+      </div>
+      <div class="feature-card">
+        <img src="Images/doctor.webp" class="feature-img" alt="Doctor" />
+        <h3>Doctor Guidance</h3>
+        <p>Find experts and get advice tailored to your needs.</p>
+      </div>
+    </div>
+  </section>
+<!-- 🆕 Articles Section -->
+<section id="articles" class="articles-section">
+  <h2 class="section-title text-pink">Health Articles</h2>
+
+  <!-- 🔍 Search and Filter Controls -->
+  <div class="article-filters">
+    <input type="text" id="searchInput" placeholder="Search articles..." />
+    <select id="categorySelect">
+      <option value="all">All Categories</option>
+      <option value="Fitness">Fitness</option>
+      <option value="Nutrition">Nutrition</option>
+      <option value="Mental Health">Mental Health</option>
+      <option value="Cycle Care">Cycle Care</option>
+      <option value="Lifestyle">Lifestyle</option>
+    </select>
+    <a href="articles.html" class="btn btn-pink">Search Article</a>
+  </div>
+
+  <!-- 📚 Articles Will Load Here -->
+  <div id="articlesContainer">
+    <!-- Dynamically filled by articles.js -->
+  </div>
+</section>
+
+
+  <!-- Doctor Consultation -->
+  <section id="consult" class="consult-section">
+    <h2 class="section-title text-pink">Consult a Doctor</h2>
+    <p>Need professional help? Use our consultation guide to connect with verified doctors and specialists.</p>
+    <a href="#" class="btn btn-pink">Get Guidance</a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <h2 class="section-title text-pink">About Femme Fit</h2>
+    <p>
+      Femme Fit is a comprehensive women's health tracker designed to promote wellness by empowering users with insights into their body. 
+      From period tracking to hydration, sleep, and nutrition, we use smart AI tips to guide women on their health journey. 
+      The platform is inclusive, simple to use, and crafted with love for every woman.
+    </p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <h2 class="section-title text-pink">Contact Us</h2>
+    <p>Have questions or suggestions? We'd love to hear from you!</p>
+    <a href="mailto:contact@femmefit.com" class="btn btn-pink">Email Us</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer bg-pink">
+    <p>&copy; 2025 Femme Fit. All rights reserved.</p>
+  </footer>
+
+  <script src="articles.js"></script>
+</body>
+</html>
